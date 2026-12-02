@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}       
+\usepackage{graphicx}      
+\usepackage{listings}      
+\usepackage{hyperref}
+
+\lstset{basicstyle=\ttfamily\small, breaklines=true, frame=single}
+
+\title{Lab 1 -- WebGL\\ \large DT082A Computer Graphics}
+\author{Mehari Weldeab Paolos}
+\date{2026--11--21}
+
+\begin{document}
+\maketitle
+
+\section{Prerequisites and assumptions}
+I assumed that the cube is shown in an orthographic view, so the lines stay straight and parallel and do not meet in a vanishing point. I also assumed that the cube could be rotated, instead of only showing a few colors in a still frame, thus rotating the cube to show all colors. I used the helper functions in \texttt{MV.js}, which provided already computed code for the rotation, so i did not need to do the mathematical evaluation on my own.
+
+\section{Process}
+
+The process started with a plain canvas with a black background for displaying the cube. I initially tested by drawing three vertices with a uniform red color. I gave each vertex its own color by adding the colors to a second buffer and connecting it an input in the vertex shader, so that each vertex reads its own color. Since WebGL cannot draw squares, each of the cube's six faces was built from two triangles. At first only the back face was shown, because it was drawn after the front face and covered it, so i enabled the depth test. Finally i rotated the cube so that three faces are visible.
+
+\section{Design choices}
+
+Most of my choices during this lab were made to keep the code simple to understand, based on code from the lectures, book and AI. For example, the colors were derived from the position of each corner, where each position goes from $-0.5$ to 0.5 while a color goes from 0 to 1, so each color is the position plus 0.5. To draw the cube I send only the 8 corners once, since every corner is shared by three faces, together with an index list of 36 numbers that tells which corners each triangle uses and draw it with drawElements. I also implemented a timer to control the speed, because without it the speed depends on the refresh rate of the screen, so the cube spins faster on a 144 Hz screen than on a 60 Hz screen.
+
+\section{Obstacles}
+In general, the lab had many obstacles, since WebGL is a new API for me and computer graphics is a new subject with a steep learning curve. This made me question a lot of things along the way, from watching the videos and understanding the instructions to experimenting with the code. An example of an obstacle i faced was understanding why the data in a buffer had to be connected to the inputs of the shader, even though both the buffer and shaders were already on the GPU. The names in JavaScript and in the shader are not linked by themselves, so the connection has to be made explicitly in the code. 
+\section{Lessons learned}
+I mentioned in the previous section, computer graphics is new to me. I pretty much learned from the basics. This includes how data is stored in buffers on the graphics card, where the shaders can use it, and how the WebGL pipeline works from the vertices through the vertex shader to the fragments and the rest of the pipeline.
+
+\section{Use of AI}
+Most of my AI use was to explain concepts and get a grasp and solid groundwork understanding of WebGL. This includes debugging and understanding the underlying reasoning behind how the program is structured. I also used AI to help with the grammar when writing this report.
+
+% Short and honest: what you used AI for (e.g. explanations and debugging) and what you did yourself.
+
+
+\end{document}
