@@ -5,10 +5,34 @@
   <title>Lab 1</title>
 </head>
 <body>
-  <!-- Ritytan. Ramen gör att vi ser den mot den vita sidan -->
-  <canvas id="gl-canvas" width="512" height="512" style="border: 1px solid black;">
-  </canvas>
   
+  <center><canvas id="gl-canvas" width="512" height="512" style="border: 1px solid black;">
+  </canvas></center>
+  
+  <script src="MV.js"></script>
+  
+  <script id="vertex-rotation" type="x-shader/x-vertex">
+  
+    attribute vec4 vPosition;
+    attribute vec4 vColor;
+    varying vec4 fColor;
+    uniform mat4 rotation;
+
+    void main(){
+        gl_Position = rotation *vPosition;
+        fColor = vColor;
+    }
+  </script>
+
+  <script id="pixel-colors" type="x-shader/x-fragment">    
+    precision mediump float;
+    varying vec4 fColor;
+
+    void main(){
+        gl_FragColor = fColor;
+    }
+
+  </script>
   <script src="lab1.js"></script>
 </body>
 </html>

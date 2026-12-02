@@ -6,7 +6,7 @@
 
 ## Status
 - [x] Läst instruktionerna
-- [ ] Koden klar (`code/`)
+- [x] Koden klar (`code/`)
 - [ ] PM klar (`report/`)
 - [ ] Testat att zip:en fungerar när den packas upp
 
