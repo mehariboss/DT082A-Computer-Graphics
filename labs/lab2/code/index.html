@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Lab 2</title>
+</head>
+<body>
+  <input id="slider" type="range" min="1" max="16" value="16">
+  <center><canvas id="gl-canvas" width="512" height="512" style="border: 1px solid black;">
+  </canvas></center>
+    <script id="vertex-rotation" type="x-shader/x-vertex">
+  
+    attribute vec4 vPosition;
+    attribute vec4 vColor;
+    varying vec4 fColor;
+    uniform mat4 rotation;
+
+    void main(){
+        gl_Position = rotation *vPosition;
+        fColor = vColor;
+    }
+  </script>
+
+  <script id="pixel-colors" type="x-shader/x-fragment">    
+    precision mediump float;
+    varying vec4 fColor;
+
+    void main(){
+        gl_FragColor = fColor;
+    }
+
+  </script>
+
+<script src="MV.js"></script>
+<script src="lab2.js"></script>
+</body>
+</html>
